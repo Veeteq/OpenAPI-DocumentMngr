@@ -49,6 +49,8 @@ put:
       $ref: ../../components/responses/bad_request_400.yaml
     '404':
       $ref: ../../components/responses/not_found_404.yaml
+    '409':
+      $ref: ../../components/responses/conflict_409.yaml  
 delete:
   tags:
     -  Document
