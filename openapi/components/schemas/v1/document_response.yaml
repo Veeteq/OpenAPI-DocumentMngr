@@ -56,9 +56,21 @@ properties:
     examples:
       - 1500.75
       - null
+  counterpartyId:
+    type:
+      - integer
+      - 'null'
+    format: int64
+    description: Counterparty identifier stored with the document. Applicable to regular documents. Must be omitted or null for Transfer documents.
+    examples:
+      - 54321
   counterparty:
-    $ref: 'counterparty.yaml'
-    description: Counterparty associated with the document
+    oneOf:
+      - $ref: 'counterparty.yaml'
+      - type: 'null'
+    description: > 
+      Counterparty details retrieved from AddressBook.
+      May be null when the counterparty cannot be resolved
   paymentMethod:
     type: string
     description: Payment method for the document
